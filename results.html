@@ -150,6 +150,9 @@
           <h1>Analysis Results</h1>
           <p>
             {{ filename if filename else "Uploaded PDF" }}
+            {% if document_type_label %}
+              <span class="meta"> · {{ document_type_label }}</span>
+            {% endif %}
           </p>
         </div>
         <div class="top-actions">
@@ -159,47 +162,19 @@
 
       {% if error %}
         <div class="alert">
-          <strong>Could not analyze PDF.</strong>
+          <strong>We couldn’t finish analyzing this PDF.</strong>
           <div class="meta">{{ error }}</div>
         </div>
       {% endif %}
 
-      {% if sections %}
+      {% if sections and section_cards %}
         <div class="grid">
-          <div class="card">
-            <h2>Company Snapshot</h2>
-            <div class="content">{{ sections["COMPANY SNAPSHOT"] }}</div>
-          </div>
-
-          <div class="card">
-            <h2>Key Financials</h2>
-            <div class="content">{{ sections["KEY FINANCIALS"] }}</div>
-          </div>
-
-          <div class="card">
-            <h2>What Improved</h2>
-            <div class="content">{{ sections["WHAT IMPROVED"] }}</div>
-          </div>
-
-          <div class="card">
-            <h2>What Deteriorated</h2>
-            <div class="content">{{ sections["WHAT DETERIORATED"] }}</div>
-          </div>
-
-          <div class="card full-span">
-            <h2>Top Risks</h2>
-            <div class="content">{{ sections["TOP RISKS"] }}</div>
-          </div>
-
-          <div class="card">
-            <h2>Management Tone</h2>
-            <div class="content">{{ sections["MANAGEMENT TONE"] }}</div>
-          </div>
-
-          <div class="card full-span">
-            <h2>Analyst Verdict</h2>
-            <div class="content">{{ sections["ANALYST VERDICT"] }}</div>
-          </div>
+          {% for key, title in section_cards %}
+            <div class="card{% if loop.last %} full-span{% endif %}">
+              <h2>{{ title }}</h2>
+              <div class="content">{{ sections[key] }}</div>
+            </div>
+          {% endfor %}
         </div>
       {% endif %}
     </div>
