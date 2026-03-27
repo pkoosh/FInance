@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Analysis Results</title>
+    <style>
+      :root {
+        --bg: #0b1220;
+        --panel: rgba(255, 255, 255, 0.06);
+        --panel-2: rgba(255, 255, 255, 0.08);
+        --text: rgba(255, 255, 255, 0.92);
+        --muted: rgba(255, 255, 255, 0.72);
+        --border: rgba(255, 255, 255, 0.12);
+        --accent: #6ae4ff;
+        --accent-2: #7c5cff;
+        --danger: #ff5c7a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        background: radial-gradient(1200px 600px at 20% -10%, rgba(124, 92, 255, 0.35), transparent 60%),
+          radial-gradient(900px 500px at 90% 0%, rgba(106, 228, 255, 0.25), transparent 55%),
+          var(--bg);
+        color: var(--text);
+      }
+
+      .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 34px 18px 70px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+
+      .title {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .title h1 {
+        font-size: 18px;
+        margin: 0;
+        letter-spacing: 0.2px;
+      }
+
+      .title p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .top-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .btn {
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: var(--panel);
+        color: var(--text);
+        font-weight: 650;
+        padding: 10px 14px;
+        border-radius: 12px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      @media (min-width: 900px) {
+        .grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .full-span {
+          grid-column: 1 / -1;
+        }
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 18px 16px 16px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+      }
+
+      .card h2 {
+        margin: 0 0 10px 0;
+        font-size: 14px;
+        letter-spacing: 0.35px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.86);
+      }
+
+      .content {
+        color: rgba(255, 255, 255, 0.88);
+        line-height: 1.45;
+        font-size: 13px;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .meta {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .alert {
+        background: rgba(255, 92, 122, 0.14);
+        border: 1px solid rgba(255, 92, 122, 0.35);
+        color: rgba(255, 255, 255, 0.92);
+        padding: 14px 14px;
+        border-radius: 16px;
+        margin-bottom: 16px;
+      }
+
+      .alert strong {
+        color: rgba(255, 255, 255, 0.98);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="title">
+          <h1>Analysis Results</h1>
+          <p>
+            {{ filename if filename else "Uploaded PDF" }}
+          </p>
+        </div>
+        <div class="top-actions">
+          <a class="btn" href="/">New Analysis</a>
+        </div>
+      </header>
+
+      {% if error %}
+        <div class="alert">
+          <strong>Could not analyze PDF.</strong>
+          <div class="meta">{{ error }}</div>
+        </div>
+      {% endif %}
+
+      {% if sections %}
+        <div class="grid">
+          <div class="card">
+            <h2>Company Snapshot</h2>
+            <div class="content">{{ sections["COMPANY SNAPSHOT"] }}</div>
+          </div>
+
+          <div class="card">
+            <h2>Key Financials</h2>
+            <div class="content">{{ sections["KEY FINANCIALS"] }}</div>
+          </div>
+
+          <div class="card">
+            <h2>What Improved</h2>
+            <div class="content">{{ sections["WHAT IMPROVED"] }}</div>
+          </div>
+
+          <div class="card">
+            <h2>What Deteriorated</h2>
+            <div class="content">{{ sections["WHAT DETERIORATED"] }}</div>
+          </div>
+
+          <div class="card full-span">
+            <h2>Top Risks</h2>
+            <div class="content">{{ sections["TOP RISKS"] }}</div>
+          </div>
+
+          <div class="card">
+            <h2>Management Tone</h2>
+            <div class="content">{{ sections["MANAGEMENT TONE"] }}</div>
+          </div>
+
+          <div class="card full-span">
+            <h2>Analyst Verdict</h2>
+            <div class="content">{{ sections["ANALYST VERDICT"] }}</div>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
+

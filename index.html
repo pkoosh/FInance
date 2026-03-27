@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Financial Analyzer</title>
+    <style>
+      :root {
+        --bg: #0b1220;
+        --panel: rgba(255, 255, 255, 0.06);
+        --panel-2: rgba(255, 255, 255, 0.08);
+        --text: rgba(255, 255, 255, 0.92);
+        --muted: rgba(255, 255, 255, 0.7);
+        --border: rgba(255, 255, 255, 0.12);
+        --accent: #6ae4ff;
+        --accent-2: #7c5cff;
+        --danger: #ff5c7a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        background: radial-gradient(1200px 600px at 20% -10%, rgba(124, 92, 255, 0.35), transparent 60%),
+          radial-gradient(900px 500px at 90% 0%, rgba(106, 228, 255, 0.25), transparent 55%),
+          var(--bg);
+        color: var(--text);
+      }
+
+      .wrap {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 48px 18px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--accent-2), var(--accent));
+        box-shadow: 0 12px 30px rgba(124, 92, 255, 0.25);
+      }
+
+      .brand h1 {
+        font-size: 16px;
+        margin: 0;
+        letter-spacing: 0.2px;
+      }
+
+      .brand p {
+        margin: 3px 0 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .hero {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 28px 22px;
+      }
+
+      .hero h2 {
+        margin: 0 0 8px 0;
+        font-size: 20px;
+      }
+
+      .hero p {
+        margin: 0 0 18px 0;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .form-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      input[type="file"] {
+        flex: 1 1 280px;
+        padding: 12px;
+        border-radius: 12px;
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
+
+      .btn {
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: linear-gradient(135deg, rgba(124, 92, 255, 0.95), rgba(106, 228, 255, 0.88));
+        color: rgba(0, 0, 0, 0.85);
+        font-weight: 700;
+        padding: 12px 16px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: transform 120ms ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .hint {
+        margin-top: 12px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .footer-note {
+        margin-top: 16px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>Financial Analyzer</h1>
+            <p>Claude-powered PDF financial insights</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="hero">
+        <h2>Upload a company PDF</h2>
+        <p>
+          We’ll extract the text from your PDF and generate a structured, numbers-first analysis.
+        </p>
+
+        <form class="form-row" action="/analyze" method="post" enctype="multipart/form-data">
+          <input type="file" name="pdf" accept="application/pdf" required />
+          <button class="btn" type="submit">Analyze</button>
+        </form>
+
+        <div class="hint">Tip: Make sure your PDF contains selectable text for best results.</div>
+      </section>
+
+      <div class="footer-note">
+        Set your Anthropic key via environment variable `ANTHROPIC_API_KEY` before starting the server.
+      </div>
+    </div>
+  </body>
+</html>
+
